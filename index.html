@@ -115,12 +115,11 @@
       <!-- Descriptive subtitle: plain Australian English, no hype -->
       <p class="text-text-muted text-base sm:text-lg leading-relaxed max-w-md mb-10">
         Federra is Australia's marketplace for shipping container spaces. We're putting the
-        finishing touches on the site; leave your email and we'll let you know when it goes live.
+        finishing touches on the site.
       </p>
-      <!-- Email notification panel: same treatment as the homepage search
-           panel (white plane, 1px ink border). The form is inert: a static
-           GitHub Pages page has no backend, so submission is acknowledged
-           client-side only. -->
+      <!-- Email sign-up panel: hidden because nothing stores the addresses.
+           To bring it back, connect the form to a service that saves them,
+           then delete this note and the closing marker after the script.
       <div
         class="w-full max-w-[420px] bg-surface-panel border border-border-strong p-6 text-left"
         data-purpose="subscription-panel"
@@ -151,6 +150,14 @@
           Thanks, we'll let you know when Federra goes live.
         </p>
       </div>
+      <script>
+        document.getElementById('notify-form').addEventListener('submit', function (event) {
+          event.preventDefault();
+          document.getElementById('notify-thanks').classList.remove('hidden');
+          document.getElementById('notify-form').reset();
+        });
+      </script>
+      END: email sign-up panel -->
       <!-- BEGIN: SocialLinks -->
       <footer class="mt-14" data-purpose="social-footer">
         <nav aria-label="Federra on social media" class="flex items-center justify-center gap-2.5">
@@ -236,14 +243,8 @@
     </main>
     <!-- END: MainContent -->
     <script>
-      // Static placeholder: no backend, so the notify form just acknowledges
-      // the submission. The year mirrors the live footer's dynamic year.
+      // The year mirrors the live footer's dynamic year.
       document.getElementById('year').textContent = new Date().getFullYear();
-      document.getElementById('notify-form').addEventListener('submit', function (event) {
-        event.preventDefault();
-        document.getElementById('notify-thanks').classList.remove('hidden');
-        document.getElementById('notify-form').reset();
-      });
     </script>
   </body>
 </html>
